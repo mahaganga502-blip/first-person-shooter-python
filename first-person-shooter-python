@@ -1,0 +1,81 @@
+import random
+score = 0
+ammo = 10
+targets = 5
+print("================================")
+print("     FIRST PERSON SHOOTER")
+print("================================")
+print("Hit the targets to earn points!")
+print("You have 10 bullets.")
+while ammo > 0 and targets > 0:
+    print("\nTargets remaining:", targets)
+    print("Ammo:", ammo)
+    print("Score:", score)
+    choice = input("Enter S to shoot or Q to quit: ").upper()
+    if choice == "Q":
+        break
+    elif choice == "S":
+        ammo -= 1
+        if random.randint(1, 10) <= 7:
+            print("TARGET HIT!")
+            score += 10
+            targets -= 1
+        else:
+            print("MISSED! Try again.")
+    else:
+        print("Invalid choice!")
+print("\n========== GAME OVER ==========")
+print("Final Score:", score)
+if targets == 0:
+    print("Congratulations! You won!")
+else:
+    print("Game finished!")
+print("================================")
+
+OUTPUT:
+================================
+     FIRST PERSON SHOOTER
+================================
+Hit the targets to earn points!
+You have 10 bullets.
+
+Targets remaining: 5
+Ammo: 10
+Score: 0
+Enter S to shoot or Q to quit: S
+TARGET HIT!
+
+Targets remaining: 4
+Ammo: 9
+Score: 10
+Enter S to shoot or Q to quit: S
+TARGET HIT!
+
+Targets remaining: 3
+Ammo: 8
+Score: 20
+Enter S to shoot or Q to quit: S
+TARGET HIT!
+
+Targets remaining: 2
+Ammo: 7
+Score: 30
+Enter S to shoot or Q to quit: S
+TARGET HIT!
+
+Targets remaining: 1
+Ammo: 6
+Score: 40
+Enter S to shoot or Q to quit: S
+MISSED! Try again.
+
+Targets remaining: 1
+Ammo: 5
+Score: 40
+Enter S to shoot or Q to quit: S
+TARGET HIT!
+
+========== GAME OVER ==========
+Final Score: 50
+Congratulations! You won!
+================================
